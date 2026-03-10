@@ -1,0 +1,87 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Магазин Кави{% endblock %}</title>
+
+  <!-- Базові стилі + теплі тони -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="{% url 'home_page' %}" class="logo">Кава<span>Маркет</span></a>
+
+      <nav>
+        <ul>
+          <li><a href="{% url 'menu' %}">Каталог</a></li>
+          <li><a href="/new/">Новинки</a></li>
+          <li><a href="/sale/">Знижки</a></li>
+          <li><a href="/about/">Про нас</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" title="Пошук" aria-label="Пошук">🔍</button>
+        <a href="/wishlist/" class="icon-btn" title="Список бажань">♡</a>
+        <a href="/cart/" class="icon-btn" title="Кошик">🛒 <sup>0</sup></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  {% block content %}
+    <!-- Тут буде основний контент кожної сторінки -->
+  {% endblock %}
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>ТеплоМаркет</h4>
+        <p>Затишні речі для дому та себе</p>
+      </div>
+      <div>
+        <h4>Каталог</h4>
+        <ul>
+          <li><a href="#">Дім</a></li>
+          <li><a href="#">Одяг</a></li>
+          <li><a href="#">Аксесуари</a></li>
+          <li><a href="#">Подарунки</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Допомога</h4>
+        <ul>
+          <li><a href="#">Доставка та оплата</a></li>
+          <li><a href="#">Повернення</a></li>
+          <li><a href="#">Контакти</a></li>
+          <li><a href="#">Питання-відповіді</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Зв’яжіться з нами</h4>
+        <p>support@teplomarket.ua<br>+38 (050) 123-45-67</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025–2026 ТеплоМаркет. Усі права захищено.</p>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Віртуальне середовище
+.venv/
+venv/
+env/
+
+# Python (кеш та байт-код)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# База даних та локальні налаштування
+db.sqlite3
+.env
+local_settings.py
+
+# Медіа та статика (зазвичай не зберігаються в Git)
+media/
+staticfiles/
+
+# Системні файли (щоб не смітити в репозиторії)
+.DS_Store
+Thumbs.db
+
+# IDE (за бажанням)
+.vscode/
+.idea/

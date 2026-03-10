@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Магазин Кави — затишок у кожній чашці{% endblock %}
+
+{% block content %}
+
+{% regroup products by category as category_list %}
+
+{% for group in category_list %}
+  <h2>{{ group.grouper.title }}</h2> <div class="menu-grid">
+    {% for product in group.list %} <div class="product-item">
+        <form method="post">
+            {% csrf_token %}
+            <p><strong>{{ product.name }}</strong></p>
+            <p>{{ product.description }}</p>
+            <p>Ціна: {{ product.price }} ₴</p>
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <input type="hidden" name="action_type" value="add">
+            <button type="submit">Додати до замовлення</button>
+        </form>
+
+      </div>
+    {% endfor %}
+  </div>
+
+{% empty %}
+  <p>Товарів поки немає.</p>
+{% endfor %}
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Оформити замовлення</button>
+    <input type="hidden" name="action_type" value="make">
+</form>
+{% endblock %}

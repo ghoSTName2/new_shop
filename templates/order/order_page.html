@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Магазин Кави — затишок у кожній чашці{% endblock %}
+
+{% block content %}
+
+<h1>Test Order Page</h1>
+
+    <h2>Історія ваших замовлень</h2>
+
+{% if order_pool %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>№ Замовлення</th>
+                <th>Дата</th>
+                <th>Товари (ID)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in order_pool %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                <td>{{ order.order_items|join:", " }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Ви ще не зробили жодного замовлення.</p>
+    <a href="{% url 'order_page' %}">Перейти до меню</a>
+{% endif %}
+{% endblock %}

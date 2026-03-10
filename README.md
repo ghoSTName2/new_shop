@@ -1,0 +1,1 @@
+A project for learning how to work with Django and how to work with authentication systems and models

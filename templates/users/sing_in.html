@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Магазин Кави — затишок у кожній чашці{% endblock %}
+
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    <p>{{ form.username }}</p>
+    <p>{{ form.password }}</p>
+    <button type="submit">Увійти</button>
+</form>
+
+{% endblock %}
